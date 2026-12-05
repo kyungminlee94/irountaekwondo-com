@@ -11,20 +11,16 @@ if (inquiryForm) {
     submitBtn.textContent = '전송 중...';
 
     try {
-      const response = await fetch(inquiryForm.action, {
+      await fetch(inquiryForm.action, {
         method: 'POST',
-        body: new FormData(inquiryForm),
-        headers: { Accept: 'application/json' }
+        mode: 'no-cors',
+        body: new FormData(inquiryForm)
       });
 
-      if (response.ok) {
-        inquiryForm.reset();
-        inquiryForm.querySelectorAll('.form-row, .form-consent').forEach(el => { el.style.display = 'none'; });
-        submitBtn.style.display = 'none';
-        successMsg.hidden = false;
-      } else {
-        throw new Error('submit failed');
-      }
+      inquiryForm.reset();
+      inquiryForm.querySelectorAll('.form-row, .form-consent').forEach(el => { el.style.display = 'none'; });
+      submitBtn.style.display = 'none';
+      successMsg.hidden = false;
     } catch (err) {
       alert('전송에 실패했습니다. 전화(010-7633-8244)로 문의해 주세요.');
       submitBtn.disabled = false;
